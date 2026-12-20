@@ -1,4 +1,4 @@
-![SpringBoot Image](./dist/guia-arquitectura-microservicios-springboot-3.5_en.png)
+!(SpringBoot Image)[./dist/guia-arquitectura-microservicios-springboot-3.5_en.png]
 
 
 # Software Architect Reference Guide: Microservices in Spring Boot 3.5
