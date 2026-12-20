@@ -1,0 +1,39 @@
+digraph TransactionalOutbox {
+  graph [fontname="Helvetica Neue", fontsize=10.5, rankdir=LR, pad=0.25, nodesep=0.35, ranksep=0.5, bgcolor="white"];
+  node  [fontname="Helvetica Neue", fontsize=9.0, shape=box, style="rounded,filled", margin="0.14,0.08", penwidth=1.2];
+  edge  [fontname="Helvetica Neue", fontsize=8.2, color="#475569", penwidth=1.1];
+
+  svc [label="order-service\n@Transactional", fillcolor="#1B365D", fontcolor="white", color="#0F2342"];
+
+  subgraph cluster_pg {
+    label="PostgreSQL (Transaccion ACID unica)";
+    fontcolor="#0F766E";
+    style="rounded,filled";
+    fillcolor="#F0FDFA";
+    color="#0F766E";
+
+    t_ord [label="Tabla: orders\nINSERT pedido", fillcolor="white", color="#0F766E"];
+    t_out [label="Tabla: outbox_events\nINSERT OrderCreated\n(event_id, payload, status)", fillcolor="white", color="#0F766E"];
+  }
+
+  relay [label="Outbox Relay / CDC\n(Debezium o Poller)", fillcolor="#FFFBEB", color="#B45309"];
+  broker [label="Broker de Eventos\n(Kafka / RabbitMQ)\ntopic: orders.events", fillcolor="#EFF6FF", color="#1D4ED8"];
+
+  subgraph cluster_cons {
+    label="Consumidor: billing-service";
+    fontcolor="#1B365D";
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    color="#1B365D";
+
+    cons [label="Consumidor Idempotente\n(verifica event_id procesado)", fillcolor="white", color="#1B365D"];
+    dlq  [label="Dead Letter Queue (DLQ)\ntopic: orders.events.dlq", fillcolor="#FEF2F2", color="#B91C1C"];
+    cons -> dlq [style=dashed, color="#B91C1C", label="fallo tras reintentos"];
+  }
+
+  svc -> t_ord [label="1a. Guarda"];
+  svc -> t_out [label="1b. Registra evento"];
+  t_out -> relay [label="2. Lee CDC/Poll"];
+  relay -> broker [label="3. Publica\n(At-Least-Once)"];
+  broker -> cons [label="4. Consume"];
+}

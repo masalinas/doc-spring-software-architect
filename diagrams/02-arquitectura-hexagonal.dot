@@ -1,0 +1,79 @@
+digraph ArquitecturaHexagonal {
+  graph [fontname="Helvetica Neue", fontsize=11, rankdir=LR, pad=0.25, nodesep=0.35, ranksep=0.55, bgcolor="white"];
+  node  [fontname="Helvetica Neue", fontsize=9.2, shape=box, style="rounded,filled", margin="0.14,0.09", penwidth=1.2];
+  edge  [fontname="Helvetica Neue", fontsize=8.2, color="#475569", penwidth=1.2];
+
+  subgraph cluster_in_adapters {
+    label="Adaptadores Primarios\n(Driving / Infrastructure)";
+    fontcolor="#1D4ED8";
+    style="rounded,filled";
+    fillcolor="#EFF6FF";
+    color="#1D4ED8";
+
+    rest_in  [label="OrderRestController\n(@RestController)", fillcolor="white", color="#1D4ED8"];
+    kafka_in [label="PaymentEventListener\n(@KafkaListener)", fillcolor="white", color="#1D4ED8"];
+  }
+
+  subgraph cluster_core {
+    label="NUCLEO (Sin dependencias de Spring ni JPA)";
+    fontcolor="#1B365D";
+    fontsize=10.5;
+    style="rounded,filled";
+    fillcolor="#F0FDFA";
+    color="#0F766E";
+    penwidth=1.8;
+
+    subgraph cluster_in_ports {
+      label="Puertos de Entrada\n(application/port/in)";
+      fontcolor="#0F766E";
+      style="dashed,rounded";
+      color="#0F766E";
+      in_port [label="«interface»\nCreateOrderUseCase\n+ CreateOrderCommand (record)", fillcolor="white", color="#0F766E"];
+    }
+
+    subgraph cluster_app {
+      label="Aplicacion y Dominio\n(application/service + domain)";
+      fontcolor="#1B365D";
+      style="rounded,filled";
+      fillcolor="white";
+      color="#1B365D";
+      uc  [label="CreateOrderService\n(Orquestador Caso de Uso)", fillcolor="#F8FAFC", color="#1B365D"];
+      dom [label="Order (Entidad Rica)\nOrderItem · Money (record)\nOrderStatus · Reglas/Invariantes", fillcolor="#1B365D", fontcolor="white", color="#0F2342"];
+      uc -> dom [label="invoca"];
+    }
+
+    subgraph cluster_out_ports {
+      label="Puertos de Salida\n(application/port/out)";
+      fontcolor="#0F766E";
+      style="dashed,rounded";
+      color="#0F766E";
+      out_repo [label="«interface»\nOrderRepositoryPort", fillcolor="white", color="#0F766E"];
+      out_inv  [label="«interface»\nInventoryClientPort", fillcolor="white", color="#0F766E"];
+      out_evt  [label="«interface»\nOrderEventPublisherPort", fillcolor="white", color="#0F766E"];
+    }
+
+    in_port -> uc [style=dashed, arrowhead=empty, dir=back, label="implementa"];
+    uc -> out_repo [label="usa"];
+    uc -> out_inv  [label="usa"];
+    uc -> out_evt  [label="usa"];
+  }
+
+  subgraph cluster_out_adapters {
+    label="Adaptadores Secundarios\n(Driven / Infrastructure)";
+    fontcolor="#B45309";
+    style="rounded,filled";
+    fillcolor="#FFFBEB";
+    color="#B45309";
+
+    jpa_out   [label="OrderJpaAdapter\n+ SpringDataOrderRepo\n+ OrderEntity (JPA)", fillcolor="white", color="#B45309"];
+    http_out  [label="InventoryRestAdapter\n(RestClient + Resilience4j)", fillcolor="white", color="#B45309"];
+    kafka_out [label="OutboxEventAdapter\n(Outbox / Kafka)", fillcolor="white", color="#B45309"];
+  }
+
+  rest_in  -> in_port [label="llama"];
+  kafka_in -> in_port [label="llama"];
+
+  jpa_out   -> out_repo [style=dashed, arrowhead=empty, label="implementa", color="#B45309", fontcolor="#B45309"];
+  http_out  -> out_inv  [style=dashed, arrowhead=empty, label="implementa", color="#B45309", fontcolor="#B45309"];
+  kafka_out -> out_evt  [style=dashed, arrowhead=empty, label="implementa", color="#B45309", fontcolor="#B45309"];
+}

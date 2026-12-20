@@ -1,0 +1,62 @@
+digraph LayeredHorizontalVsVertical {
+  graph [fontname="Helvetica Neue", fontsize=11, pad=0.25, nodesep=0.35, ranksep=0.45, bgcolor="white", compound=true];
+  node  [fontname="Helvetica Neue", fontsize=9.5, shape=box, style="rounded,filled", margin="0.16,0.09", penwidth=1.2];
+  edge  [fontname="Helvetica Neue", fontsize=8.5, color="#475569", penwidth=1.1];
+
+  subgraph cluster_horiz {
+    label="Horizontal Layered (Package-by-Layer)";
+    fontcolor="#1B365D";
+    fontsize=11;
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    color="#1B365D";
+    penwidth=1.4;
+
+    h_ctrl [label="controller/\nOrderController, PaymentController,\nShippingController", fillcolor="#EFF6FF", color="#1D4ED8", fontcolor="#1E293B"];
+    h_svc  [label="service/\nOrderService, PaymentService,\nShippingService", fillcolor="#F0FDFA", color="#0F766E", fontcolor="#1E293B"];
+    h_repo [label="repository/\nOrderRepository, PaymentRepository,\nShippingRepository", fillcolor="#FFFBEB", color="#B45309", fontcolor="#1E293B"];
+    h_ent  [label="entity / model/\nOrderEntity, PaymentEntity,\nShippingEntity", fillcolor="#F1F5F9", color="#475569", fontcolor="#1E293B"];
+
+    h_ctrl -> h_svc -> h_repo -> h_ent;
+  }
+
+  subgraph cluster_vert {
+    label="Vertical Layered (Package-by-Feature / Vertical Slice)";
+    fontcolor="#0F766E";
+    fontsize=11;
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    color="#0F766E";
+    penwidth=1.4;
+
+    subgraph cluster_v1 {
+      label="orders/";
+      fontcolor="#1B365D";
+      fontsize=10;
+      style="rounded,filled";
+      fillcolor="white";
+      color="#94A3B8";
+      v1_c [label="OrderController", fillcolor="#EFF6FF", color="#1D4ED8"];
+      v1_s [label="OrderService\n(package-private)", fillcolor="#F0FDFA", color="#0F766E"];
+      v1_r [label="OrderRepository\n(package-private)", fillcolor="#FFFBEB", color="#B45309"];
+      v1_c -> v1_s -> v1_r;
+    }
+
+    subgraph cluster_v2 {
+      label="payments/";
+      fontcolor="#1B365D";
+      fontsize=10;
+      style="rounded,filled";
+      fillcolor="white";
+      color="#94A3B8";
+      v2_c [label="PaymentController", fillcolor="#EFF6FF", color="#1D4ED8"];
+      v2_s [label="PaymentService\n(package-private)", fillcolor="#F0FDFA", color="#0F766E"];
+      v2_r [label="PaymentRepository\n(package-private)", fillcolor="#FFFBEB", color="#B45309"];
+      v2_c -> v2_s -> v2_r;
+    }
+
+    shared [label="shared/ (cross-cutting utilities only:\nProblemDetail, Money, Clock)", fillcolor="#F1F5F9", color="#64748B", style="dashed,rounded,filled"];
+    v1_s -> shared [style=dashed, color="#94A3B8"];
+    v2_s -> shared [style=dashed, color="#94A3B8"];
+  }
+}

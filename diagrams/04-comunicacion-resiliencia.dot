@@ -1,0 +1,43 @@
+digraph ComunicacionResiliencia {
+  graph [fontname="Helvetica Neue", fontsize=10.5, rankdir=LR, pad=0.25, nodesep=0.35, ranksep=0.5, bgcolor="white"];
+  node  [fontname="Helvetica Neue", fontsize=9.0, shape=box, style="rounded,filled", margin="0.14,0.08", penwidth=1.2];
+  edge  [fontname="Helvetica Neue", fontsize=8.2, color="#475569", penwidth=1.1];
+
+  client [label="Cliente HTTP\nPOST /api/v1/orders", fillcolor="#1B365D", fontcolor="white", color="#0F2342"];
+
+  subgraph cluster_order {
+    label="order-service (Spring Boot 3.5 + Java 21)";
+    fontcolor="#1B365D";
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    color="#1B365D";
+
+    vt [label="Tomcat + Virtual Threads\n(spring.threads.virtual.enabled=true)", fillcolor="#EFF6FF", color="#1D4ED8"];
+    uc [label="CreateOrderService", fillcolor="white", color="#1B365D"];
+
+    subgraph cluster_res {
+      label="Cadena Resilience4j";
+      fontcolor="#B45309";
+      style="dashed,rounded,filled";
+      fillcolor="#FFFBEB";
+      color="#B45309";
+      r_cb [label="CircuitBreaker\n+ Retry + TimeLimiter", fillcolor="white", color="#B45309"];
+      rc   [label="RestClient / @HttpExchange\n(Connect + Read Timeouts)", fillcolor="white", color="#0F766E"];
+      r_cb -> rc;
+    }
+
+    async_pool [label="@Async (VirtualThread\nTaskExecutor)\nNotificacion / Auditoria", fillcolor="#F0FDFA", color="#0F766E"];
+    err        [label="@RestControllerAdvice\nRFC 9457 ProblemDetail", fillcolor="#FEF2F2", color="#B91C1C"];
+
+    vt -> uc;
+    uc -> r_cb [label="sincrono"];
+    uc -> async_pool [style=dashed, label="fire-and-forget\n(en proceso)"];
+    r_cb -> err [style=dotted, color="#B91C1C", label="fallback / error"];
+  }
+
+  inv [label="inventory-service\nPOST /api/v1/reservations", fillcolor="#0F766E", fontcolor="white", color="#0F766E"];
+
+  client -> vt;
+  rc -> inv [label="HTTP/1.1 o HTTP/2"];
+  err -> client [style=dotted, color="#B91C1C", label="4xx / 5xx JSON"];
+}

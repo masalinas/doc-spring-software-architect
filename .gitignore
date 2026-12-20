@@ -1,0 +1,30 @@
+# Herramientas locales descargadas
+.tools/
+
+# Artefactos de compilación generados por Makefile
+diagrams/build/
+dist/
+
+# Python (scripts de verificación)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operativo (macOS / Windows)
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini

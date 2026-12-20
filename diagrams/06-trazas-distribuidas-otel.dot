@@ -1,0 +1,50 @@
+digraph TrazasDistribuidasOTel {
+  graph [fontname="Helvetica Neue", fontsize=10.5, rankdir=LR, pad=0.25, nodesep=0.35, ranksep=0.5, bgcolor="white"];
+  node  [fontname="Helvetica Neue", fontsize=9.0, shape=box, style="rounded,filled", margin="0.13,0.08", penwidth=1.2];
+  edge  [fontname="Helvetica Neue", fontsize=8.0, color="#475569", penwidth=1.1];
+
+  gw [label="API Gateway\nCrea traceId=4bf9...", fillcolor="#1B365D", fontcolor="white", color="#0F2342"];
+
+  subgraph cluster_ms1 {
+    label="order-service";
+    fontcolor="#0F766E";
+    style="rounded,filled";
+    fillcolor="#F0FDFA";
+    color="#0F766E";
+    o_span [label="Span A: POST /orders\nMicrometer Tracing + OTel\nLogs JSON [traceId, spanId]", fillcolor="white", color="#0F766E"];
+  }
+
+  subgraph cluster_ms2 {
+    label="inventory-service";
+    fontcolor="#1D4ED8";
+    style="rounded,filled";
+    fillcolor="#EFF6FF";
+    color="#1D4ED8";
+    i_span [label="Span B: POST /reservations\nHereda traceId=4bf9...\nNuevo spanId", fillcolor="white", color="#1D4ED8"];
+  }
+
+  db [label="PostgreSQL\nSpan C: SQL INSERT", fillcolor="#F1F5F9", color="#475569"];
+  otel [label="OpenTelemetry Collector\n(OTLP gRPC :4317)", fillcolor="#FFFBEB", color="#B45309"];
+
+  subgraph cluster_back {
+    label="Stack Observabilidad";
+    fontcolor="#1B365D";
+    style="rounded,filled";
+    fillcolor="#F8FAFC";
+    color="#1B365D";
+    tempo [label="Tempo / Jaeger\n(Trazas)", fillcolor="white", color="#1B365D"];
+    prom  [label="Prometheus\n(Metricas /actuator/prometheus)", fillcolor="white", color="#0F766E"];
+    loki  [label="Loki / ELK\n(Logs correlados)", fillcolor="white", color="#1D4ED8"];
+  }
+
+  gw -> o_span [label="header:\ntraceparent"];
+  o_span -> i_span [label="RestClient propaga\ntraceparent"];
+  o_span -> db [label="JDBC span"];
+
+  o_span -> otel [style=dashed, color="#B45309", label="OTLP"];
+  i_span -> otel [style=dashed, color="#B45309", label="OTLP"];
+
+  otel -> tempo;
+  otel -> prom;
+  otel -> loki;
+}
