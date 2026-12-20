@@ -16,7 +16,7 @@ In containerized environments (Kubernetes), *Actuator* acts as the standard oper
 
 ```yaml
 server:
-  shutdown: graceful          # Drains in-flight requests before closing
+  shutdown: graceful  # Drains in-flight requests before closing
 
 spring:
   application:
@@ -26,7 +26,7 @@ spring:
 
 management:
   server:
-    port: 8081                # Isolated from the public API port (8080)
+    port: 8081  # Isolated from the public API port (8080)
   endpoints:
     web:
       exposure:
@@ -34,7 +34,7 @@ management:
   endpoint:
     health:
       probes:
-        enabled: true         # Enables /actuator/health/liveness and /readiness
+        enabled: true  # Enables /actuator/health/liveness and /readiness
       show-details: when-authorized
       group:
         readiness:
@@ -136,9 +136,9 @@ management:
   tracing:
     enabled: true
     sampling:
-      probability: 0.10   # 10% in production (1.0 in dev/staging)
+      probability: 0.10  # 10% in production (1.0 in dev/staging)
     propagation:
-      type: w3c           # W3C Trace Context standard (traceparent header)
+      type: w3c  # W3C Trace Context standard (traceparent header)
   otlp:
     tracing:
       endpoint: http://otel-collector.observability.svc:4318/v1/traces
@@ -146,7 +146,7 @@ management:
 logging:
   structured:
     format:
-      console: ecs        # Built-in structured JSON in Spring Boot 3.5
+      console: ecs  # Built-in structured JSON in Spring Boot 3.5
   pattern:
     correlation: "[${spring.application.name:},%X{traceId:-},%X{spanId:-}] "
 ```

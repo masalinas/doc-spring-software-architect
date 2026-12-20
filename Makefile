@@ -35,13 +35,13 @@ diagrams-en: $(DIAGRAM_EN_SVG)
 pdf: diagrams
 	@mkdir -p dist
 	@echo "[TYPST] Compiling $(PDF_OUT)..."
-	@$(TYPST) compile --root . src/main.typ $(PDF_OUT)
+	@$(TYPST) compile --root . --no-pdf-tags src/main.typ $(PDF_OUT)
 	@echo "[OK]   Generated $(PDF_OUT)"
 
 pdf-en: diagrams-en
 	@mkdir -p dist
 	@echo "[TYPST] Compiling $(PDF_EN_OUT)..."
-	@$(TYPST) compile --root . src/main_en.typ $(PDF_EN_OUT)
+	@$(TYPST) compile --root . --no-pdf-tags src/main_en.typ $(PDF_EN_OUT)
 	@echo "[OK]   Generated $(PDF_EN_OUT)"
 
 pdf-all: pdf pdf-en

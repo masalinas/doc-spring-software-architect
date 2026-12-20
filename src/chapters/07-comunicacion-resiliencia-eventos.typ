@@ -46,7 +46,7 @@ public class InventoryClientConfig {
         var requestFactory = ClientHttpRequestFactories.get(
             ClientHttpRequestFactorySettings.DEFAULTS
                 .withConnectTimeout(props.connectTimeout()) // ej. 2s
-                .withReadTimeout(props.readTimeout())       // ej. 3s
+                .withReadTimeout(props.readTimeout())  // ej. 3s
         );
 
         RestClient restClient = builder

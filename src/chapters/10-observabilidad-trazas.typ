@@ -16,7 +16,7 @@ En entornos de contenedores (Kubernetes), *Actuator* actúa como la interfaz ope
 
 ```yaml
 server:
-  shutdown: graceful          # Espera a terminar peticiones en vuelo antes de cerrar
+  shutdown: graceful  # Espera a terminar peticiones en vuelo antes de cerrar
 
 spring:
   application:
@@ -26,7 +26,7 @@ spring:
 
 management:
   server:
-    port: 8081                # Puerto aislado de la API pública (8080)
+    port: 8081  # Puerto aislado de la API pública (8080)
   endpoints:
     web:
       exposure:
@@ -34,7 +34,7 @@ management:
   endpoint:
     health:
       probes:
-        enabled: true         # Activa /actuator/health/liveness y /readiness
+        enabled: true  # Activa /actuator/health/liveness y /readiness
       show-details: when-authorized
       group:
         readiness:
@@ -136,9 +136,9 @@ management:
   tracing:
     enabled: true
     sampling:
-      probability: 0.10   # 10% en producción (1.0 en dev/staging)
+      probability: 0.10  # 10% en producción (1.0 en dev/staging)
     propagation:
-      type: w3c           # Estándar W3C Trace Context (cabecera traceparent)
+      type: w3c  # Estándar W3C Trace Context (cabecera traceparent)
   otlp:
     tracing:
       endpoint: http://otel-collector.observability.svc:4318/v1/traces
@@ -146,7 +146,7 @@ management:
 logging:
   structured:
     format:
-      console: ecs        # JSON estructurado nativo en Spring Boot 3.5
+      console: ecs  # JSON estructurado nativo en Spring Boot 3.5
   pattern:
     correlation: "[${spring.application.name:},%X{traceId:-},%X{spanId:-}] "
 ```

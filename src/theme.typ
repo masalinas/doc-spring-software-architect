@@ -369,7 +369,8 @@
       fill: code-bg,
       stroke: (left: 2.5pt + navy, rest: 0.5pt + slate-border),
       radius: (right: 3pt),
-      inset: (x: 10pt, y: 8pt),
+      inset: (x: 0pt, y: 8pt),
+      outset: (x: 8pt),
       breakable: true,
       {
         set text(font: ("Menlo", "DejaVu Sans Mono"), size: 7.9pt, fill: slate-text)
