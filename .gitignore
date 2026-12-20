@@ -3,7 +3,7 @@
 
 # Artefactos de compilación generados por Makefile
 diagrams/build/
-dist/
+#dist/
 
 # Python (scripts de verificación)
 __pycache__/
