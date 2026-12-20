@@ -1,120 +1,120 @@
-# Guía de Referencia para Arquitectos: Microservicios en Spring Boot 3.5
+# Software Architect Reference Guide: Microservices in Spring Boot 3.5
 
-Repositorio *Docs-as-Code* de la guía técnica de referencia bilingüe (**español** e **inglés**, v1.2) sobre diseño, desarrollo y gobierno de microservicios con **Java 21 LTS** y **Spring Boot 3.5**.
+*Docs-as-Code* repository for the bilingual technical reference guide (**Spanish** and **English**, v1.2) on designing, developing, and governing microservices with **Java 21 LTS** and **Spring Boot 3.5**.
 
 ---
 
-## Misión
+## Mission
 
-Proporcionar a arquitectos de software y equipos de ingeniería una **referencia técnica práctica, rigurosa y reproducible** para tomar decisiones fundamentadas en la construcción de microservicios con Spring Boot 3.5.
+Provide software architects and engineering teams with a **practical, rigorous, and reproducible technical reference** for making well-founded decisions when building microservices with Spring Boot 3.5.
 
-En lugar de abordar los patrones de forma aislada, toda la guía se articula sobre un **dominio unificado (`order-service`: pedidos, inventario y eventos)** que permite comparar de manera directa y con código real tres estilos arquitectónicos:
+Rather than covering patterns in isolation, the entire guide is built around a **unified domain (`order-service`: orders, inventory, and events)** that enables direct, real-code comparison across three architectural styles:
 
-- **Arquitectura por Capas Horizontal** (*package-by-layer*)
-- **Arquitectura por Capas Vertical** (*package-by-feature / Vertical Slice*)
-- **Arquitectura Hexagonal** (*Puertos y Adaptadores*)
+- **Horizontal Layered Architecture** (*package-by-layer*)
+- **Vertical Layered Architecture** (*package-by-feature / Vertical Slice*)
+- **Hexagonal Architecture** (*Ports and Adapters*)
 
-Además de los estilos estructurales, cubre el ciclo de vida completo de un microservicio en producción: principios transversales, librerías complementarias, persistencia y transacciones, comunicación síncrona/asíncrona y resiliencia, contratos OpenAPI 3, seguridad, observabilidad distribuida y gobierno automático de la arquitectura.
+Beyond structural styles, it covers the full production lifecycle of a microservice: cross-cutting principles, complementary libraries, persistence and transactions, synchronous/asynchronous communication and resilience, OpenAPI 3 contracts, security, distributed observability, and automated architecture governance.
 
 ---
 
 ## Tech Stack
 
-### Pipeline de publicación (*Docs-as-Code*)
+### Publishing Pipeline (*Docs-as-Code*)
 
-| Componente | Tecnología | Uso en el proyecto |
+| Component | Technology | Role in the Project |
 | :--- | :--- | :--- |
-| **Maquetación editorial** | [Typst](https://typst.app/) (`>= 0.12`) | Composición tipográfica de los documentos maestros (`src/main.typ`, `src/main_en.typ`) y tema editorial compartido (`src/theme.typ`). |
-| **Diagramas vectoriales** | [Graphviz](https://graphviz.org/) (`dot`) | Generación de diagramas técnicos vectoriales `.svg` a partir de fuentes declarativas `.dot` (en ES y EN). |
-| **Automatización de build** | GNU Make (`Makefile`) | Orquestación de compilación de diagramas, generación de PDFs por idioma y ejecución de validaciones. |
-| **Validación automática** | Python 3 (stdlib) | Verificación de integridad de PDF, conteo de páginas y presencia de marcadores laterales (`/Outlines`) vía `scripts/verify_pdf.py`. |
-| **Gestión de cambios** | OpenSpec (`openspec/`) | Especificación estructurada y trazabilidad de la evolución de la guía. |
+| **Editorial typesetting** | [Typst](https://typst.app/) (`>= 0.12`) | Typesetting of the master documents (`src/main.typ`, `src/main_en.typ`) and shared editorial theme (`src/theme.typ`). |
+| **Vector diagrams** | [Graphviz](https://graphviz.org/) (`dot`) | Generation of `.svg` technical vector diagrams from declarative `.dot` sources (in ES and EN). |
+| **Build automation** | GNU Make (`Makefile`) | Orchestration of diagram compilation, per-language PDF generation, and validation checks. |
+| **Automated validation** | Python 3 (stdlib) | Verification of PDF integrity, page count, and sidebar bookmarks (`/Outlines`) via `scripts/verify_pdf.py`. |
+| **Change management** | OpenSpec (`openspec/`) | Structured specification and traceability for the evolution of the guide. |
 
-### Stack técnico cubierto por la guía
+### Technology Stack Covered by the Guide
 
-- **Lenguaje y Framework:** Java 21 LTS, Spring Boot 3.5
-- **Mapeo y productividad:** MapStruct, criterio de uso de Lombok con `record` en Java 21
-- **Persistencia y datos:** Spring Data JPA / Hibernate, transacciones (`@Transactional`), Flyway, patrón *Transactional Outbox*
-- **Comunicación y resiliencia:** REST / HTTP Clients, mensajería orientada a eventos, Resilience4j
-- **Contratos y seguridad:** OpenAPI 3 / SpringDoc, Spring Security, OAuth2 / JWT
-- **Observabilidad y calidad:** OpenTelemetry, Micrometer, trazas distribuidas, Testcontainers y **ArchUnit**
+- **Language & Framework:** Java 21 LTS, Spring Boot 3.5
+- **Mapping & Productivity:** MapStruct, pragmatic Lombok usage alongside Java 21 `record` types
+- **Persistence & Data:** Spring Data JPA / Hibernate, transactions (`@Transactional`), Flyway, *Transactional Outbox* pattern
+- **Communication & Resilience:** REST / HTTP Clients, event-driven messaging, Resilience4j
+- **Contracts & Security:** OpenAPI 3 / SpringDoc, Spring Security, OAuth2 / JWT
+- **Observability & Quality:** OpenTelemetry, Micrometer, distributed tracing, Testcontainers, and **ArchUnit**
 
 ---
 
-## Resultados
+## Deliverables
 
-El proyecto genera dos ediciones completas en PDF listas para distribución, validadas automáticamente mediante `make check-all`:
+The project produces two complete, distribution-ready PDF editions, automatically validated via `make check-all`:
 
-| Edición | Archivo generado | Páginas | Marcadores PDF (`/Outlines`) | Tamaño aprox. |
+| Edition | Generated File | Pages | PDF Bookmarks (`/Outlines`) | Approx. Size |
 | :--- | :--- | :---: | :---: | :---: |
-| **Español (v1.2)** | `dist/guia-arquitectura-microservicios-springboot-3.5.pdf` | 44 | 89 entradas | ~980 KB |
-| **Inglés (v1.2)** | `dist/guia-arquitectura-microservicios-springboot-3.5_en.pdf` | 43 | 89 entradas | ~945 KB |
+| **Spanish (v1.2)** | `dist/guia-arquitectura-microservicios-springboot-3.5.pdf` | 44 | 89 entries | ~980 KB |
+| **English (v1.2)** | `dist/guia-arquitectura-microservicios-springboot-3.5_en.pdf` | 43 | 89 entries | ~945 KB |
 
-### Qué incluye cada edición
+### What Each Edition Includes
 
-- **12 módulos de contenido:** Resumen Ejecutivo (`00`) + 11 capítulos técnicos (`01` a `11`):
-  1. Principios transversales y buenas prácticas
-  2. Arquitectura por capas: horizontal vs. vertical
-  3. Arquitectura hexagonal (puertos y adaptadores)
-  4. Matriz de decisión arquitectónica
-  5. Librerías complementarias
-  6. Persistencia y transacciones
-  7. Comunicación, resiliencia y eventos
-  8. Documentación con OpenAPI 3
-  9. Seguridad en microservicios
-  10. Observabilidad y trazas distribuidas
-  11. Testing y gobierno arquitectónico con ArchUnit
-- **6 diagramas vectoriales SVG por idioma** (12 archivos `.dot` fuente):
-  1. Capas horizontal vs. vertical
-  2. Arquitectura hexagonal
-  3. Flujo de decisión arquitectónica
-  4. Comunicación y resiliencia
+- **12 content modules:** Executive Summary (`00`) + 11 technical chapters (`01` to `11`):
+  1. Cross-cutting principles and best practices
+  2. Layered architecture: horizontal vs. vertical
+  3. Hexagonal architecture (ports and adapters)
+  4. Architectural decision matrix
+  5. Complementary libraries
+  6. Persistence and transactions
+  7. Communication, resilience, and events
+  8. API documentation with OpenAPI 3
+  9. Microservices security
+  10. Observability and distributed tracing
+  11. Testing and architectural governance with ArchUnit
+- **6 SVG vector diagrams per language** (12 `.dot` source files):
+  1. Horizontal vs. vertical layers
+  2. Hexagonal architecture
+  3. Architectural decision flow
+  4. Communication and resilience
   5. *Transactional Outbox*
-  6. Trazas distribuidas con OpenTelemetry
-- **Navegación profesional:** portada editorial, numeración romana en preliminares y arábiga en el cuerpo, **Índice de Contenidos clicable** y **marcadores laterales PDF** verificados automáticamente.
+  6. Distributed tracing with OpenTelemetry
+- **Professional navigation:** editorial cover page, Roman numerals in front matter and Arabic numerals in the main body, **clickable Table of Contents**, and automatically verified **PDF sidebar bookmarks**.
 
 ---
 
-## Requisitos y compilación
+## Requirements and Build
 
-### Requisitos previos
+### Prerequisites
 
-- **Typst** (`typst` >= 0.12 en `PATH` o en `./.tools/typst`)
-- **Graphviz** (`dot` en `PATH`)
-- **Python 3** (solo para validación con `make check`, sin dependencias externas)
+- **Typst** (`typst` >= 0.12 in `PATH` or at `./.tools/typst`)
+- **Graphviz** (`dot` in `PATH`)
+- **Python 3** (only required for validation with `make check`, no external dependencies)
 
-### Comandos
+### Commands
 
 ```bash
-# Compilar edición en español (ES)
+# Build Spanish edition (ES)
 make pdf
 
-# Compilar edición en inglés (EN)
+# Build English edition (EN)
 make pdf-en
 
-# Compilar ambas ediciones (ES + EN)
+# Build both editions (ES + EN)
 make pdf-all
 
-# Limpiar, recompilar ambas ediciones y validar estructura + marcadores PDF
+# Clean, rebuild both editions, and validate PDF structure + bookmarks
 make clean && make check-all
 ```
 
 ---
 
-## Estructura del proyecto
+## Project Structure
 
 ```text
 .
-├── Makefile                # Automatización de compilación y verificación
-├── diagrams/               # Fuentes Graphviz (.dot) en español
-│   └── en/                 # Fuentes Graphviz (.dot) en inglés
-├── openspec/               # Especificaciones y cambios del proyecto
+├── Makefile                # Build and verification automation
+├── diagrams/               # Graphviz (.dot) sources in Spanish
+│   └── en/                 # Graphviz (.dot) sources in English
+├── openspec/               # Project specifications and change tracking
 ├── scripts/
-│   └── verify_pdf.py       # Validación automática de páginas y marcadores PDF
+│   └── verify_pdf.py       # Automated validation of PDF pages and bookmarks
 └── src/
-    ├── main.typ            # Documento maestro (ES)
-    ├── main_en.typ         # Documento maestro (EN)
-    ├── theme.typ           # Tema editorial compartido y versión (v1.2)
-    ├── chapters/           # Capítulos en español (00 a 11)
-    └── chapters_en/        # Capítulos en inglés (00 a 11)
+    ├── main.typ            # Master document (ES)
+    ├── main_en.typ         # Master document (EN)
+    ├── theme.typ           # Shared editorial theme and version (v1.2)
+    ├── chapters/           # Chapters in Spanish (00 to 11)
+    └── chapters_en/        # Chapters in English (00 to 11)
 ```
