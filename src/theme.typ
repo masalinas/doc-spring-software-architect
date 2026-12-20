@@ -126,6 +126,7 @@
   stack: "Java 21 LTS · Spring Boot 3.5",
   domain: "Dominio hilo conductor: order-service",
   author: "Guía de Arquitectura de Software",
+  author-email: none,
   badge: "DOCUMENTO DE REFERENCIA PARA ARQUITECTOS DE SOFTWARE",
   scope-heading: "ALCANCE TÉCNICO DE ESTA GUÍA",
   card-arch-title: "Arquitecturas Comparadas",
@@ -147,7 +148,7 @@
       width: 100%,
       height: 11.5cm,
       fill: navy-dark,
-      inset: (x: 2.2cm, top: 2.4cm, bottom: 1.8cm),
+      inset: (x: 2.2cm, top: 2.2cm, bottom: 1.4cm),
     )[
       #box(
         fill: teal,
@@ -155,10 +156,16 @@
         radius: 3pt,
         text(fill: white, size: 9pt, weight: "bold", tracking: 1.2pt)[#badge]
       )
-      #v(1.2cm)
+      #v(1.0cm)
       #text(fill: white, size: 28pt, weight: "bold", hyphenate: false)[#title]
-      #v(0.6cm)
+      #v(0.5cm)
       #text(fill: rgb("#CBD5E1"), size: 13pt)[#subtitle]
+      #v(0.7cm)
+      #text(fill: white, size: 10.5pt, weight: "bold")[#author]
+      #if author-email != none [
+        #text(fill: rgb("#94A3B8"), size: 10pt)[ · ]
+        #link("mailto:" + author-email)[#text(fill: rgb("#5EEAD4"), size: 10pt)[#author-email]]
+      ]
     ]
 
     // Franja de acento teal
@@ -222,8 +229,14 @@
       #v(0.4cm)
       #grid(
         columns: (1fr, auto),
-        align: (left, right),
-        text(fill: slate-muted, size: 9.5pt, weight: "medium")[#author],
+        align: (left, right + bottom),
+        [
+          #text(fill: navy, size: 10pt, weight: "bold")[#author]
+          #if author-email != none [
+            #linebreak()
+            #link("mailto:" + author-email)[#text(fill: teal, size: 9pt)[#author-email]]
+          ]
+        ],
         text(fill: navy, size: 9.5pt, weight: "bold")[#edition],
       )
     ]
@@ -286,7 +299,7 @@
           columns: (1fr, auto),
           align: (left, right),
           [#header-left],
-          [v#version · Java 21 LTS],
+          [v#version],
         )
         v(-0.4em)
         line(length: 100%, stroke: 0.4pt + slate-border)

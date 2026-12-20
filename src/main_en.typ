@@ -2,7 +2,7 @@
 
 #show: apply-theme.with(
   title: "Microservices Architecture in Spring Boot 3.5",
-  author: "Software Architecture Reference Guide",
+  author: "Miguel Angel Salinas Gancedo",
   version: doc-version,
   lang: "en",
   region: "US",
@@ -32,7 +32,8 @@
   edition: "2026 Edition · Technical Reference",
   stack: "Java 21 LTS · Spring Boot 3.5 · OpenAPI 3 · OpenTelemetry",
   domain: "Unified domain: order-service (Orders, Inventory, and Events)",
-  author: "Software Architecture Reference Guide",
+  author: "Miguel Angel Salinas Gancedo",
+  author-email: "masalinas.gancedo@gmail.com",
   badge: "REFERENCE GUIDE FOR SOFTWARE ARCHITECTS",
   scope-heading: "TECHNICAL SCOPE OF THIS GUIDE",
   card-arch-title: "Architectures Compared",

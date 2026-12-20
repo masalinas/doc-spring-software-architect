@@ -2,7 +2,7 @@
 
 #show: apply-theme.with(
   title: "Arquitectura de Microservicios en Spring Boot 3.5",
-  author: "Guía de Referencia para Arquitectos de Software",
+  author: "Miguel Angel Salinas Gancedo",
   version: doc-version,
 )
 
@@ -15,7 +15,8 @@
   edition: "Edición 2026 · Referencia Técnica",
   stack: "Java 21 LTS · Spring Boot 3.5 · OpenAPI 3 · OpenTelemetry",
   domain: "Dominio unificado: order-service (Pedidos, Inventario y Eventos)",
-  author: "Guía de Arquitectura de Software",
+  author: "Miguel Angel Salinas Gancedo",
+  author-email: "masalinas.gancedo@gmail.com",
 )
 
 // ============================================================================
