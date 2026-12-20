@@ -1,3 +1,6 @@
+![SpringBoot Image](./dist/guia-arquitectura-microservicios-springboot-3.5_en.png)
+
+
 # Software Architect Reference Guide: Microservices in Spring Boot 3.5
 
 *Docs-as-Code* repository for the bilingual technical reference guide (**Spanish** and **English**, v1.2) on designing, developing, and governing microservices with **Java 21 LTS** and **Spring Boot 3.5**.
